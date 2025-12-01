@@ -1,0 +1,266 @@
+:root {
+    --bg-color: #f4f4f9;
+    --card-bg: #ffffff;
+    --text-color: #333;
+    --primary-color: #5c6bc0;
+    --primary-hover: #3f51b5;
+    --success-color: #66bb6a;
+    --success-hover: #43a047;
+    --danger-color: #ef5350;
+    --danger-hover: #e53935;
+    --shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+}
+
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background-color: var(--bg-color);
+    color: var(--text-color);
+    margin: 0;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+}
+
+.app-container {
+    width: 100%;
+    max-width: 400px;
+    padding: 20px;
+    text-align: center;
+}
+
+header {
+    margin-bottom: 20px;
+}
+
+h1 {
+    font-size: 1.5rem;
+    margin-bottom: 10px;
+    color: var(--primary-color);
+}
+
+/* Mode Selector */
+#mode-selector {
+    display: flex;
+    justify-content: center;
+    gap: 10px;
+    margin-bottom: 15px;
+}
+
+.mode-btn {
+    background: none;
+    border: 2px solid var(--primary-color);
+    color: var(--primary-color);
+    padding: 8px 16px;
+    border-radius: 20px;
+    cursor: pointer;
+    font-weight: bold;
+    transition: all 0.2s;
+}
+
+.mode-btn.active {
+    background-color: var(--primary-color);
+    color: white;
+}
+
+/* Quiz Options */
+#quiz-options {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+    margin-top: 20px;
+    width: 100%;
+}
+
+.quiz-btn {
+    background-color: #f0f0f0;
+    border: 2px solid #ddd;
+    border-radius: 8px;
+    padding: 15px;
+    font-size: 1rem;
+    cursor: pointer;
+    transition: all 0.2s;
+    color: var(--text-color);
+}
+
+.quiz-btn:hover {
+    background-color: #e0e0e0;
+    border-color: #ccc;
+}
+
+.quiz-btn.correct {
+    background-color: var(--success-color);
+    color: white;
+    border-color: var(--success-hover);
+}
+
+.quiz-btn.wrong {
+    background-color: var(--danger-color);
+    color: white;
+    border-color: var(--danger-hover);
+}
+
+#progress-container {
+    font-size: 0.9rem;
+    color: #666;
+}
+
+.card {
+    background-color: var(--card-bg);
+    border-radius: 12px;
+    padding: 40px 20px;
+    box-shadow: var(--shadow);
+    min-height: 200px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    margin-bottom: 30px;
+    transition: transform 0.2s;
+}
+
+.card h2 {
+    font-size: 2.5rem;
+    margin: 0 0 10px 0;
+}
+
+.romaji {
+    font-size: 1rem;
+    color: #888;
+    margin: 0 0 20px 0;
+    font-style: italic;
+}
+
+.translation {
+    font-size: 1.5rem;
+    font-weight: bold;
+    color: var(--primary-color);
+    margin: 20px 0 0 0;
+}
+
+.hidden {
+    display: none !important;
+}
+
+.btn {
+    border: none;
+    border-radius: 8px;
+    padding: 12px 24px;
+    font-size: 1rem;
+    cursor: pointer;
+    transition: background-color 0.2s;
+    color: white;
+    margin: 5px;
+}
+
+.btn.primary {
+    background-color: var(--primary-color);
+}
+
+.btn.primary:hover {
+    background-color: var(--primary-hover);
+}
+
+.btn.success {
+    background-color: var(--success-color);
+}
+
+.btn.success:hover {
+    background-color: var(--success-hover);
+}
+
+.btn.danger {
+    background-color: var(--danger-color);
+}
+
+.btn.danger:hover {
+    background-color: var(--danger-hover);
+}
+
+#vote-btns {
+    display: flex;
+    justify-content: center;
+    gap: 10px;
+}
+
+#result-container {
+    background-color: var(--card-bg);
+    padding: 30px;
+    border-radius: 12px;
+    box-shadow: var(--shadow);
+}
+
+.stats {
+    margin: 20px 0;
+    font-size: 1.1rem;
+}
+
+.score {
+    font-weight: bold;
+    font-size: 1.3rem;
+    margin-top: 15px;
+    color: var(--primary-color);
+}
+
+/* Menu View */
+#menu-view {
+    padding: 20px;
+}
+
+#deck-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+    gap: 15px;
+    margin-top: 30px;
+}
+
+.deck-card {
+    background-color: var(--card-bg);
+    border-radius: 12px;
+    padding: 20px;
+    box-shadow: var(--shadow);
+    cursor: pointer;
+    transition: transform 0.2s, box-shadow 0.2s;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    min-height: 100px;
+    border: 2px solid transparent;
+}
+
+.deck-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 6px 12px rgba(0, 0, 0, 0.15);
+    border-color: var(--primary-color);
+}
+
+.deck-card h3 {
+    margin: 0 0 10px 0;
+    font-size: 1.1rem;
+    color: var(--primary-color);
+}
+
+.deck-card p {
+    margin: 0;
+    font-size: 0.9rem;
+    color: #666;
+}
+
+/* Back Button */
+#back-to-menu-btn {
+    background-color: transparent;
+    color: var(--primary-color);
+    border: 2px solid var(--primary-color);
+    padding: 6px 16px;
+    font-size: 0.9rem;
+    font-weight: bold;
+    margin: 0;
+    /* Override .btn margin */
+}
+
+#back-to-menu-btn:hover {
+    background-color: var(--primary-color) !important;
+    color: white;
+}
